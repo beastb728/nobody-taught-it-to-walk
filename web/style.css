@@ -1,0 +1,24 @@
+:root{--ink:#1c1a3b;--soft:#5d5a7d;--line:#d9d7ea;--panel:#fbfbffee;--hot:#e8501c;--a:#2a78d6;--b:#d9541e;--c:#7a4fd0}
+*{box-sizing:border-box;margin:0}body{font:15px/1.4 Ubuntu,"Avenir Next","Segoe UI",sans-serif;color:var(--ink);overflow:hidden;background:#b9c3ea}
+#view{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:crosshair}
+header{position:fixed;left:24px;top:20px;pointer-events:none}header nav{pointer-events:auto;margin-top:12px;display:flex;gap:6px}
+h1{font-size:clamp(22px,2.3vw,34px);line-height:1.08;font-weight:700;letter-spacing:-.02em}#status{margin-top:8px;font-variant-numeric:tabular-nums}
+h2{font-size:17px}h3{font-size:14px;margin:14px 0 5px}.hint{font-size:13px;color:var(--soft)}
+.panel{position:fixed;background:var(--panel);border-radius:14px;padding:14px 16px}
+#mind{right:20px;top:20px;width:288px}#learn{left:24px;bottom:100px;width:288px}
+footer{left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:14px;align-items:center;white-space:nowrap}#tools{display:flex;gap:4px}
+button,select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+footer label{font-size:13px;display:grid;gap:2px}input[type=range]{width:92px;accent-color:var(--hot)}.chk{display:flex!important;align-items:center;gap:6px}
+.row{display:flex;justify-content:space-between;align-items:center}.pick{display:flex;gap:8px;align-items:center;margin:10px 0 8px}.pick select{flex:1}#lapse{width:100%}
+#belief{min-height:42px;margin-top:4px}#body{width:100%;height:138px}#body g{cursor:pointer}#body g:hover .rim{stroke:var(--hot)}
+dl{display:flex;justify-content:space-between;margin-top:10px}dt{font-size:13px;color:var(--soft)}dd{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+#neurons{width:100%;border-radius:6px;image-rendering:pixelated}#chart{width:100%;display:block}#chart text{font-size:10px;fill:var(--soft)}
+#legend{display:flex;gap:12px;font-size:13px}#legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+#tip{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.gene{display:grid;grid-template-columns:52px 1fr 34px;gap:8px;align-items:center;font-size:13px}.gene b{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.gene b i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.tag{position:fixed;left:0;top:0;background:var(--ink);color:#fff;font-size:13px;border-radius:8px;padding:3px 8px;pointer-events:none;white-space:nowrap}
+@media(max-width:1080px){footer{flex-wrap:wrap;width:calc(100vw - 24px);justify-content:center}#learn{display:none}}
+@media(max-width:680px){#mind{width:190px;top:auto;bottom:170px;right:12px}#mind .hint,#mind h3,#neurons,dl{display:none}}
+@media(max-height:820px){#learn h3:nth-of-type(2),#genes,#rival{display:none}}

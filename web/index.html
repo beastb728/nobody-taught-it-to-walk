@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try to stop it</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script></head><body>
+<canvas id="view" aria-label="Live 3D world"></canvas><div id="tags"></div>
+<header><h1>Nobody taught it to walk.<br>Now try to stop it.</h1>
+  <p id="status">Connecting…</p>
+  <nav aria-label="World"><button data-go="flat" aria-pressed="true">Open ground</button><button data-go="course" aria-pressed="false">Rival’s course</button><button data-go="race" aria-pressed="false">Generation race</button></nav>
+</header>
+<aside id="mind" class="panel"><h2>What it believes</h2><p id="belief" aria-live="polite"></p>
+  <svg id="body" viewBox="-100 -84 200 168" role="group" aria-label="Legs. Click one to rip it off or put it back"></svg>
+  <p class="hint">Click a leg to rip it off. Fill shows how sure it is the leg still works.</p>
+  <dl><div><dt>Ground grip</dt><dd id="fric"></dd></div><div><dt>Gravity</dt><dd id="grav"></dd></div><div><dt>Speed</dt><dd id="speed"></dd></div></dl>
+  <h3>Neurons firing</h3><canvas id="neurons" width="256" height="76" aria-label="Memory, decision and motor neurons"></canvas>
+  <p class="hint">Top: memory. Middle: decisions. Bottom: eight motors.</p></aside>
+<aside id="learn" class="panel"><div class="row"><h2>How it learned</h2><button id="train">Train</button></div>
+  <label class="pick">Brain <select id="brain"><option value="latest">Newest</option></select></label>
+  <button id="lapse">Watch it grow up</button>
+  <h3>Reaches the target</h3><div id="legend"></div><svg id="chart" viewBox="0 0 260 120" role="img" aria-label="Success rate over training"></svg><div id="tip" hidden></div>
+  <h3>The rival’s courses</h3><div id="genes"></div><p class="hint" id="rival"></p></aside>
+<footer class="panel"><div id="tools" role="group" aria-label="What a click on the ground does">
+  <button data-tool="target" aria-pressed="true">Target</button><button data-tool="wall" aria-pressed="false">Wall</button><button data-tool="pit" aria-pressed="false">Pit</button><button data-tool="boulder" aria-pressed="false">Boulder</button><button data-tool="shove" aria-pressed="false">Shove</button></div>
+  <label>Tilt ↔<input id="tx" type="range" min="-.35" max=".35" step=".01" value="0"></label>
+  <label>Tilt ↕<input id="ty" type="range" min="-.35" max=".35" step=".01" value="0"></label>
+  <label>Gravity<input id="g" type="range" min="1.6" max="18" step=".1" value="9.8"></label>
+  <label class="chk"><input id="ice" type="checkbox">Ice</label><button id="heal">Undo damage</button></footer>
+<script type="module" src="app.js"></script></body></html>
